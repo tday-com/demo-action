@@ -1,0 +1,44 @@
+.github/workflows/test.yml
+  h_da61ae801e8c5c 1-22
+.gitignore
+  h_da61ae801e8c5c 1
+LICENSE
+  h_da61ae801e8c5c 1-21
+README.md
+  h_da61ae801e8c5c 1-144
+action.yml
+  h_da61ae801e8c5c 1-67
+bun.lock
+  h_da61ae801e8c5c 1-67
+dist/index.mjs
+  h_da61ae801e8c5c 1-284
+package.json
+  h_da61ae801e8c5c 1-23
+src/comment.ts
+  h_da61ae801e8c5c 1-65
+src/core.test.ts
+  h_da61ae801e8c5c 1-28
+src/core.ts
+  h_da61ae801e8c5c 1-71
+src/index.ts
+  h_da61ae801e8c5c 1-22
+src/run.test.ts
+  h_da61ae801e8c5c 1-156
+src/run.ts
+  h_da61ae801e8c5c 1-140
+src/tday.ts
+  h_da61ae801e8c5c 1-77
+tsconfig.json
+  h_da61ae801e8c5c 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0f2397721a102b19d1537db8c030ea14f1b5fffb",
+  "prompts": {},
+  "humans": {
+    "h_da61ae801e8c5c": {
+      "author": "Cyrus Kelly <101790022+cyruskelly@users.noreply.github.com>"
+    }
+  }
+}
