@@ -65,7 +65,7 @@ describe("run", () => {
     expect(ask.url).toBe("https://tday.com/api/v1/demos/requests");
     expect(ask.headers.authorization).toBe("Bearer mk_live_secret");
     expect(ask.body).toEqual({ repo: "acme/web", pullRequest: 7, sha: "abc1234", title: "Bulk approve", body: "Adds it." });
-    expect(list.url).toBe("https://api.github.com/repos/acme/web/issues/7/comments?per_page=100");
+    expect(list.url).toBe("https://api.github.com/repos/acme/web/issues/7/comments?per_page=100&page=1");
     expect(post.method).toBe("POST");
     expect((post.body as { body: string }).body).toContain(MARKER);
     expect((post.body as { body: string }).body).toContain("https://tday.com/desktop/runs/run1");

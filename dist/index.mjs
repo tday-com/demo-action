@@ -54,6 +54,7 @@ function readEvent(env) {
 
 // src/comment.ts
 var MARKER = "<!-- tday-demo-action -->";
+var PAGE_SIZE = 100;
 function commentBody(run, waiting) {
   const lines = [MARKER, "### Demo video"];
   const link = run.shareUrl ?? run.studioUrl;
@@ -89,9 +90,11 @@ async function gh(fetchImpl, ctx, path, init) {
 async function upsertComment(fetchImpl, ctx, body, knownId) {
   const base = `/repos/${ctx.repo}/issues`;
   let id = knownId;
-  if (!id) {
-    const comments = await gh(fetchImpl, ctx, `${base}/${ctx.issueNumber}/comments?per_page=100`, { method: "GET" });
+  for (let page = 1;!id; page++) {
+    const comments = await gh(fetchImpl, ctx, `${base}/${ctx.issueNumber}/comments?per_page=${PAGE_SIZE}&page=${page}`, { method: "GET" });
     id = comments.find((c) => c.body?.includes(MARKER))?.id;
+    if (comments.length < PAGE_SIZE)
+      break;
   }
   if (id) {
     await gh(fetchImpl, ctx, `${base}/comments/${id}`, { method: "PATCH", body: { body } });

@@ -5,6 +5,7 @@ import type { Fetch } from "./tday";
 import type { DemoRun } from "./tday";
 
 export const MARKER = "<!-- tday-demo-action -->";
+const PAGE_SIZE = 100;
 
 /**
  * The comment's text for the run as it stands. Fixed sentences and tday.com's own links only: never the Mac's
@@ -52,9 +53,10 @@ async function gh(fetchImpl: Fetch, ctx: GitHubContext, path: string, init: { me
 export async function upsertComment(fetchImpl: Fetch, ctx: GitHubContext, body: string, knownId?: number): Promise<number> {
   const base = `/repos/${ctx.repo}/issues`;
   let id = knownId;
-  if (!id) {
-    const comments = (await gh(fetchImpl, ctx, `${base}/${ctx.issueNumber}/comments?per_page=100`, { method: "GET" })) as { id: number; body?: string }[];
+  for (let page = 1; !id; page++) {
+    const comments = (await gh(fetchImpl, ctx, `${base}/${ctx.issueNumber}/comments?per_page=${PAGE_SIZE}&page=${page}`, { method: "GET" })) as { id: number; body?: string }[];
     id = comments.find((c) => c.body?.includes(MARKER))?.id;
+    if (comments.length < PAGE_SIZE) break;
   }
   if (id) {
     await gh(fetchImpl, ctx, `${base}/comments/${id}`, { method: "PATCH", body: { body } });
